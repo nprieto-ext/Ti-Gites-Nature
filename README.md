@@ -2,15 +2,28 @@
 
 Site vitrine des trois gîtes **Ti Bambou**, **Ti Family** et **Ti Lodge**, à Sainte-Anne (Guadeloupe).
 
-Site statique — pas de base de données, pas de WordPress. Un simple `index.html` et ses images.
+Site statique — pas de base de données, pas de WordPress. Des pages HTML et leurs images.
 
 ## Contenu
 
 ```
-index.html              la page complète (HTML + CSS + JS intégrés)
-assets/img/hero.webp    la villa, la piscine et le jacuzzi
-assets/img/ti-*.webp    une photo par gîte
-assets/img/logo-*.png   emblème et favicon
+index.html                  l'accueil (HTML + CSS + JS intégrés)
+ti-bambou.html              fiche + galerie photos — GÉNÉRÉE, ne pas éditer à la main
+ti-family.html              idem
+ti-lodge.html               idem
+assets/img/hero.webp        la villa, la piscine et le jacuzzi
+assets/img/ti-*.webp        la photo de couverture de chaque gîte
+assets/img/gites/*.webp     les galeries (grande version + vignette `-t`)
+assets/img/logo-*.png       emblème et favicon
+```
+
+Les trois fiches sont **générées** par `../build_pages.py` à partir de `index.html`
+(CSS, nav, pied de page et scripts sont repris tels quels) et des données du script.
+Pour les régénérer :
+
+```
+python build_photos.py    # (re)fabrique les images depuis photos-wordpress/
+python build_pages.py     # fabrique les 3 fiches + tigites.html (version Artifact)
 ```
 
 ## Déploiement
@@ -30,11 +43,15 @@ Sans le webhook, le déploiement fonctionne quand même : il suffit de cliquer s
 
 ## Modifier le site
 
-Tout est dans `index.html` : le CSS est dans le `<style>` en haut, le JS dans le `<script>` en bas.
+L'accueil est dans `index.html` : le CSS est dans le `<style>` en haut, le JS dans le `<script>` en bas.
 Les textes se modifient directement dans le HTML.
 
-Pour remplacer une photo, écraser le fichier correspondant dans `assets/img/` en gardant le même nom.
-Format WebP recommandé — 2000 px de large pour le hero, 900 px pour les cartes.
+Les fiches des gîtes se modifient dans **`../build_pages.py`** (textes, tarifs, équipements) et
+dans **`../build_photos.py`** (choix et légendes des photos), puis on relance les deux scripts.
+Une modification du CSS ou de la nav dans `index.html` se propage aux fiches au prochain build.
+
+Pour remplacer une photo d'accueil, écraser le fichier correspondant dans `assets/img/` en gardant
+le même nom. Format WebP recommandé — 2000 px de large pour le hero, 900 px pour les cartes.
 
 ## À savoir
 

@@ -251,8 +251,8 @@
   }
   .gite:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
   @media (prefers-reduced-motion: reduce) { .gite:hover { transform: none; } }
-  .gite .thumb { position: relative; aspect-ratio: 16 / 11; overflow: hidden; isolation: isolate;
-    background-size: cover; background-position: center; }
+  .gite .thumb { position: relative; display: block; aspect-ratio: 16 / 11; overflow: hidden; isolation: isolate;
+    background-size: cover; background-position: center; text-decoration: none; color: inherit; }
   .gite .thumb::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(0deg, rgba(8,24,18,.32), transparent 42%); }
   .gite:hover .thumb { }
@@ -270,6 +270,12 @@
   .gite .feats { list-style: none; padding: 0; margin: .2rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .gite .feats li { font-size: .78rem; padding: .3em .7em; border-radius: 999px; background: var(--sand);
     color: var(--text); border: 1px solid var(--border); }
+  .gite h3 a.gite-title { text-decoration: none; }
+  .gite h3 a.gite-title:hover { color: var(--accent); }
+  .gite .more-link { margin-top: .3rem; display: inline-flex; align-items: center; gap: .45rem;
+    font-size: .88rem; font-weight: 600; color: var(--lagoon); text-decoration: none; }
+  .gite .more-link svg { width: 16px; height: 16px; }
+  .gite .more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .gite .foot { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: center; justify-content: space-between;
     border-top: 1px solid var(--border); }
   .gite .price { font-family: var(--serif); }
@@ -508,46 +514,55 @@
     <div class="gites">
 
       <article class="gite reveal">
-        <div class="thumb g1" role="img" aria-label="Terrasse du gîte Ti Bambou, ouverte sur la végétation">
+        <a class="thumb g1" href="ti-bambou.html" aria-label="Découvrir le gîte Ti Bambou et ses photos">
           <span class="tag">Cocon 2 pers.</span>
-        </div>
+        </a>
         <div class="body">
-          <h3>Ti Bambou</h3>
+          <h3><a class="gite-title" href="ti-bambou.html">Ti Bambou</a></h3>
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 personnes · 1 chambre</div>
           <p class="desc">Un nid douillet pour deux, idéal en amoureux. Terrasse privée face à la végétation.</p>
           <ul class="feats"><li>Jacuzzi/SPA privé</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Kitchenette</li></ul>
+          <a class="more-link" href="ti-bambou.html">Voir les 11 photos du gîte
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+          </a>
           <div class="foot">
-            <div class="price"><small>À partir de</small><b>65€</b><span> / nuit</span></div>
+            <div class="price"><small>À partir de</small><b>63€</b><span> / nuit</span></div>
             <a href="https://www.booking.com/Share-CGHF4IA" target="_blank" rel="noopener">Réserver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
 
       <article class="gite reveal">
-        <div class="thumb g2" role="img" aria-label="Terrasse repas du gîte Ti Family, en bois sous les arbres">
+        <a class="thumb g2" href="ti-family.html" aria-label="Découvrir le gîte Ti Family et ses photos">
           <span class="tag">En famille</span>
-        </div>
+        </a>
         <div class="body">
-          <h3>Ti Family</h3>
+          <h3><a class="gite-title" href="ti-family.html">Ti Family</a></h3>
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 à 4 personnes · 1 chambre</div>
           <p class="desc">L'espace en plus pour les familles et les amis. Convivial, pratique et ouvert sur le jardin.</p>
           <ul class="feats"><li>Jacuzzi/SPA privé</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Coin repas</li></ul>
+          <a class="more-link" href="ti-family.html">Voir les 7 photos du gîte
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+          </a>
           <div class="foot">
-            <div class="price"><small>À partir de</small><b>65€</b><span> / nuit</span></div>
+            <div class="price"><small>À partir de</small><b>63€</b><span> / nuit</span></div>
             <a href="https://www.booking.com/Share-7NEnGzX" target="_blank" rel="noopener">Réserver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
 
       <article class="gite reveal">
-        <div class="thumb g3" role="img" aria-label="Séjour et terrasse du gîte Ti Lodge avec transats">
+        <a class="thumb g3" href="ti-lodge.html" aria-label="Découvrir le gîte Ti Lodge et ses photos">
           <span class="tag">Le plus spacieux</span>
-        </div>
+        </a>
         <div class="body">
-          <h3>Ti Lodge</h3>
+          <h3><a class="gite-title" href="ti-lodge.html">Ti Lodge</a></h3>
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 à 4 personnes · 2 chambres</div>
           <p class="desc">Notre plus grand gîte, avec deux chambres séparées pour profiter à plusieurs en toute intimité.</p>
           <ul class="feats"><li>2 chambres</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Cuisine aménagée</li></ul>
+          <a class="more-link" href="ti-lodge.html">Voir les 8 photos du gîte
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+          </a>
           <div class="foot">
             <div class="price"><small>À partir de</small><b>75€</b><span> / nuit</span></div>
             <a href="https://www.booking.com/Pulse-d4tdoH" target="_blank" rel="noopener">Réserver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -692,9 +707,10 @@
         <p>Gîtes de charme au cœur de la nature guadeloupéenne. Bien-être, calme et plages à deux pas, à Sainte-Anne.</p>
       </div>
       <div class="foot-col">
-        <h4>Explorer</h4>
-        <a href="#esprit">L'esprit du lieu</a>
-        <a href="#gites">Les gîtes</a>
+        <h4>Nos gîtes</h4>
+        <a href="ti-bambou.html">Ti Bambou</a>
+        <a href="ti-family.html">Ti Family</a>
+        <a href="ti-lodge.html">Ti Lodge</a>
         <a href="#services">Services</a>
         <a href="#avis">Avis</a>
       </div>
