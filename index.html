@@ -234,9 +234,7 @@
     background: linear-gradient(160deg, #2a6152, #14382d 70%); box-shadow: var(--shadow-lift);
     display: grid; place-items: center; color: #b7d8cc; isolation: isolate;
   }
-  .intro-scene .leaf { position: absolute; opacity: .5; }
-  .intro-scene .sun { position: absolute; top: 12%; right: 14%; width: 90px; height: 90px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(200,151,75,.9), rgba(200,151,75,0) 70%); }
+  .intro-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .intro-scene figcaption { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; z-index: 2;
     font-size: .82rem; color: rgba(255,255,255,.75); font-family: var(--sans);
     background: rgba(10,25,20,.4); padding: .5rem .8rem; border-radius: 10px; backdrop-filter: blur(3px); }
@@ -494,11 +492,10 @@
       <p>À Ti Gîtes Nature, tout est pensé pour ralentir. Le chant des oiseaux au réveil, le bruissement des palmiers, une piscine partagée entourée de verdure et, selon le logement choisi, un jacuzzi rien que pour vous. Ici, la nature n'est pas un décor : elle vous enveloppe.</p>
       <p>Idéalement situés à Sainte-Anne, nos gîtes vous laissent à quelques minutes des plus belles plages de sable blanc, des marchés colorés et des sentiers de l'île — tout en gardant, au retour, votre havre de paix bien à vous.</p>
     </div>
-    <figure class="intro-scene reveal" aria-label="Ambiance tropicale du domaine">
-      <span class="sun"></span>
-      <svg class="leaf" style="bottom:-8%;left:-6%;width:55%;color:#0f3327" viewBox="0 0 100 120"><use href="#leaf-monstera"/></svg>
-      <svg class="leaf" style="top:-6%;right:-8%;width:50%;color:#1b4636" viewBox="0 0 120 120"><use href="#leaf-palm"/></svg>
-      <figcaption>À l'ombre des palmiers, le soleil des Antilles rythme vos journées.</figcaption>
+    <figure class="intro-scene reveal">
+      <img src="assets/img/esprit.webp" width="962" height="1203" loading="lazy" decoding="async"
+           alt="L'allée de bois du domaine, bordée de balisiers rouges et de palmiers, menant à la villa et à la piscine">
+      <figcaption>L'allée de bois qui mène aux gîtes, entre balisiers et palmiers.</figcaption>
     </figure>
   </div>
 </section>
