@@ -11,6 +11,8 @@ index.html                  l'accueil (HTML + CSS + JS intégrés)
 ti-bambou.html              fiche + galerie photos — GÉNÉRÉE, ne pas éditer à la main
 ti-family.html              idem
 ti-lodge.html               idem
+sitemap.xml                 les 4 URL pour Google — GÉNÉRÉ
+robots.txt                  autorise tout + pointe le sitemap — GÉNÉRÉ
 assets/img/hero.webp        la villa, la piscine et le jacuzzi
 assets/img/ti-*.webp        la photo de couverture de chaque gîte
 assets/img/gites/*.webp     les galeries (grande version + vignette `-t`)
@@ -23,8 +25,11 @@ Pour les régénérer :
 
 ```
 python build_photos.py    # (re)fabrique les images depuis photos-wordpress/
-python build_pages.py     # fabrique les 3 fiches + tigites.html (version Artifact)
+python build_pages.py     # fabrique les 3 fiches + tigites.html + sitemap.xml/robots.txt
 ```
+
+Le domaine utilisé pour les URL canoniques et le sitemap est la constante `BASE` en haut de
+`build_pages.py` — c'est le seul endroit à changer s'il évolue.
 
 ## Déploiement
 
