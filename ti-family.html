@@ -919,12 +919,60 @@
   })();
 
   /* ============ COMPTEUR + ADMIN CACHÉ ============ */
-  /* Comptage local (cet appareil). Pour un total GLOBAL une fois le site
-     hébergé : remplacez get/save par un appel à votre service de comptage
-     (GoatCounter, CounterAPI, une fonction serverless…). Le reste ne change pas. */
+  /* Deux niveaux :
+     — local (localStorage) : ce que fait CET appareil, toujours dispo, même hors ligne ;
+     — global (GoatCounter) : le total de TOUS les visiteurs, une fois le site en ligne.
+     GC_CODE = le code du compte GoatCounter (https://<code>.goatcounter.com).
+     Mettre "" pour couper complètement le comptage global.
+     Côté GoatCounter, pensez à activer « Allow adding visitor counts to your website »
+     (Settings › Site settings) : c'est ce qui autorise la lecture des totaux ci-dessous. */
+  var GC_CODE = "tigitesnature";
+  var GC_EVENTS = {
+    tgn_booking: "clic-booking",
+    tgn_wa: "clic-whatsapp",
+    tgn_mail: "clic-email",
+    tgn_form: "demande-formulaire"
+  };
+
+  function gcOn() {
+    return !!GC_CODE && location.protocol.indexOf("http") === 0 &&
+           !/^(localhost$|127\.|0\.0\.0\.0|\[?::1)/.test(location.hostname);
+  }
+
+  // script de comptage : sans cookie, sans donnée personnelle (pas de bandeau à afficher)
+  (function () {
+    if (!gcOn()) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+    document.head.appendChild(s);
+  })();
+
+  function gcEvent(name) {
+    if (!name || !window.goatcounter || !window.goatcounter.count) return;
+    try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+  }
+
+  /* Total global d'un chemin ; null si indisponible.
+     "TOTAL" = tout le site ; une page s'écrit avec son / initial ("/ti-lodge.html").
+     Réponse : { "count": "1 234", "count_unique": … }, mise en cache 4 h par GoatCounter. */
+  function gcTotal(path) {
+    if (!gcOn() || !window.fetch || !window.Promise) return null;
+    var u = "https://" + GC_CODE + ".goatcounter.com/counter/" + path + ".json";
+    return fetch(u)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || j.count == null) return null;
+        var n = parseInt(String(j.count).replace(/[^0-9]/g, ""), 10);
+        return isNaN(n) ? null : n;
+      })
+      .catch(function () { return null; });
+  }
+
   function lsGet(k) { try { return parseInt(localStorage.getItem(k) || "0", 10) || 0; } catch (e) { return 0; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function bumpStat(k) { lsSet(k, lsGet(k) + 1); renderAdmin(); }
+  function bumpStat(k) { lsSet(k, lsGet(k) + 1); gcEvent(GC_EVENTS[k]); renderAdmin(); }
 
   (function () {
     // date de début du comptage
@@ -945,15 +993,16 @@
     });
 
     var panel = document.getElementById("adminPanel");
-    function open() { renderAdmin(); panel.classList.add("open"); }
+    function open() { renderAdmin(); gcRefresh(); panel.classList.add("open"); }
     function close() { panel.classList.remove("open"); }
     document.getElementById("adminClose").addEventListener("click", close);
     document.getElementById("adminHide").addEventListener("click", close);
     document.getElementById("adminReset").addEventListener("click", function () {
-      if (!confirm("Remettre tous les compteurs à zéro ?")) return;
+      if (!confirm("Remettre à zéro les compteurs de cet appareil ?\n(le total global GoatCounter n'est pas touché)")) return;
       ["tgn_views", "tgn_booking", "tgn_wa", "tgn_mail", "tgn_form"].forEach(function (k) { lsSet(k, 0); });
       try { localStorage.setItem("tgn_since", new Date().toISOString()); } catch (e) {}
       renderAdmin();
+      gcRefresh();
     });
 
     // ouverture cachée : #admin dans l'URL, ou taper "admin" au clavier
@@ -975,8 +1024,41 @@
     el("stMail").textContent = lsGet("tgn_mail");
     var since = null; try { since = localStorage.getItem("tgn_since"); } catch (e) {}
     var d = since ? new Date(since).toLocaleDateString("fr-FR") : "—";
-    el("adminNote").textContent =
-      "Comptage local (cet appareil) depuis le " + d + ". Une fois le site hébergé, il deviendra global pour tous les visiteurs.";
+    el("adminNote").textContent = gcOn()
+      ? "Comptage de cet appareil depuis le " + d + " — recherche du total global…"
+      : "Comptage local (cet appareil) depuis le " + d + ". Le total global s'affichera une fois le site en ligne.";
+  }
+
+  /* remplace les chiffres locaux par les totaux GoatCounter, si le service répond */
+  function gcRefresh() {
+    var total = gcTotal("TOTAL");
+    if (!total) return;
+    var put = function (id, n) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = Number(n).toLocaleString("fr-FR");
+    };
+    total.then(function (n) {
+      if (n === null) {   // service injoignable : on garde les chiffres locaux
+        var ko = document.getElementById("adminNote");
+        if (ko) ko.textContent = ko.textContent.replace(" — recherche du total global…",
+          " — total global indisponible pour le moment.");
+        return;
+      }
+      put("stVisits", n);
+      [["stBooking", GC_EVENTS.tgn_booking], ["stWa", GC_EVENTS.tgn_wa], ["stMail", GC_EVENTS.tgn_mail]]
+        .forEach(function (p) {
+          var q = gcTotal(p[1]);
+          if (!q) return;
+          q.then(function (v) {
+            if (v !== null) { put(p[0], v); return; }
+            var q2 = gcTotal("/" + p[1]);   // selon les comptes, l'événement est stocké avec un / initial
+            if (q2) q2.then(function (v2) { put(p[0], v2 || 0); }); else put(p[0], 0);
+          });
+        });
+      var note = document.getElementById("adminNote");
+      if (note) note.textContent = "Total global, tous visiteurs — GoatCounter. Détail complet sur "
+        + GC_CODE + ".goatcounter.com";
+    });
   }
 
   /* ============ GALERIE / LIGHTBOX ============ */

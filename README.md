@@ -58,8 +58,32 @@ Une modification du CSS ou de la nav dans `index.html` se propage aux fiches au 
 Pour remplacer une photo d'accueil, écraser le fichier correspondant dans `assets/img/` en gardant
 le même nom. Format WebP recommandé — 2000 px de large pour le hero, 900 px pour les cartes.
 
+## Statistiques de visite
+
+Panneau admin caché : ajouter `#admin` à l'URL, ou taper `admin` au clavier sur la page.
+
+Il affiche les vues et les clics (Booking, WhatsApp, email). Deux sources :
+
+- **local** — `localStorage`, compte ce que fait *cet appareil*. Toujours disponible, y compris
+  hors ligne. C'est le repli si GoatCounter ne répond pas.
+- **global** — [GoatCounter](https://www.goatcounter.com), le total de *tous* les visiteurs.
+  Sans cookie ni donnée personnelle : aucun bandeau de consentement n'est nécessaire.
+
+À faire une seule fois pour activer le global :
+
+1. Créer un compte gratuit sur [goatcounter.com](https://www.goatcounter.com) — le code choisi
+   donne l'adresse `https://<code>.goatcounter.com`.
+2. Dans *Settings › Site settings*, cocher **« Allow adding visitor counts to your website »**
+   (sinon les totaux ne sont pas lisibles par la page et seul le comptage local s'affiche).
+3. Reporter le code dans la constante `GC_CODE` du `<script>` de `index.html`
+   (valeur actuelle : `tigitesnature`), puis relancer `python build_pages.py`.
+
+Les clics sont envoyés comme événements : `clic-booking`, `clic-whatsapp`, `clic-email`,
+`demande-formulaire`. Le comptage est désactivé automatiquement en local (`file://`, `localhost`).
+GoatCounter met ses totaux en cache jusqu'à 4 h : une visite ne s'affiche donc pas immédiatement
+dans le panneau (le tableau de bord GoatCounter, lui, est à jour).
+Le bouton *Réinitialiser* du panneau ne remet à zéro que les compteurs de l'appareil.
+
 ## À savoir
 
 - Le formulaire de contact bascule en `mailto:` tant qu'aucun endpoint d'envoi n'est branché.
-- Le compteur de visites (panneau admin, accessible via `#admin` ou en tapant `admin` au clavier)
-  est encore en `localStorage` : il compte **par appareil**, pas globalement.
