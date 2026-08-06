@@ -307,6 +307,25 @@
   .amen h3 { font-size: var(--step-1); color: var(--text-on-deep); margin-bottom: .35rem; }
   .amen p { font-size: .9rem; color: var(--text-on-deep-soft); }
 
+  /* ============ BON À SAVOIR ============ */
+  #infos { background: var(--bg-elevated); border-block: 1px solid var(--border); }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 900px) { .notes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .notes { grid-template-columns: 1fr; } }
+  .note {
+    display: flex; align-items: flex-start; gap: .95rem;
+    background: var(--bg-page); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1.15rem 1.25rem;
+  }
+  .note.wide { grid-column: span 2; }
+  @media (max-width: 560px) { .note.wide { grid-column: auto; } }
+  .note .ic { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center;
+    background: var(--sand); color: var(--lagoon); }
+  .note .ic svg { width: 20px; height: 20px; }
+  .note h3 { font-family: var(--sans); font-size: .98rem; font-weight: 600; line-height: 1.3; margin-bottom: .3rem; }
+  .note p { font-size: .88rem; line-height: 1.55; color: var(--text-soft); }
+  .notes-foot { margin-top: 1.4rem; font-size: .9rem; color: var(--text-soft); }
+
   /* ============ AVIS ============ */
   .review-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem,5vw,4rem); align-items: center; }
   @media (max-width: 820px) { .review-grid { grid-template-columns: 1fr; } }
@@ -558,6 +577,7 @@
       <a href="index.html#esprit">L'esprit</a>
       <a href="index.html#gites">Les gîtes</a>
       <a href="index.html#services">Services</a>
+      <a href="index.html#infos">Bon à savoir</a>
       <a href="index.html#avis">Avis</a>
       <a href="index.html#contact">Contact</a>
     </nav>
@@ -601,7 +621,7 @@
       <span class="eyebrow">Le logement</span>
       <h2>Ce qui vous attend.</h2>
       <p>Ti Bambou est notre cocon pour deux. Tout y est pensé pour la parenthèse à deux : un lit en bambou face à la végétation, une salle de bain privée, une kitchenette pour les petits-déjeuners tardifs, et surtout une terrasse rien qu'à vous.</p>
-        <p>Le soir, le jacuzzi privatif s'allume sous les guirlandes et le chant des grenouilles prend le relais. La piscine partagée et les plages de Sainte-Anne sont à quelques minutes — mais on a vite fait de ne plus vouloir bouger.</p>
+        <p>Le soir, le jacuzzi privatif s'allume sous les guirlandes et le chant des grenouilles prend le relais. La piscine partagée est à deux pas, et les plages de Sainte-Anne à 15 minutes en voiture — mais on a vite fait de ne plus vouloir bouger.</p>
       
     </div>
     <aside class="amen-card reveal">
@@ -645,6 +665,76 @@
   </div>
 </section>
 
+<section id="infos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Bon à savoir</span>
+      <h2>Les petits trucs à savoir.</h2>
+      <p>Quelques repères avant de réserver, pour que le séjour se passe bien pour tout le monde.</p>
+    </div>
+    <div class="notes">
+
+      <div class="note wide reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-4v4h-4v4H9v4H5v4H2"/></svg></div>
+        <div>
+          <h3>Accès non adapté aux personnes à mobilité réduite</h3>
+          <p>Une pente puis un escalier mènent aux gîtes : l'accès n'est malheureusement pas praticable en fauteuil ni adapté aux personnes à mobilité réduite.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m10 14 4 4M14 14l-4 4"/></svg></div>
+        <div>
+          <h3>Événements non autorisés</h3>
+          <p>Fêtes, soirées et événements ne sont pas autorisés dans les gîtes ni sur la propriété.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="m17 8 5 5M22 8l-5 5"/></svg></div>
+        <div>
+          <h3>Réservé aux locataires</h3>
+          <p>Les personnes extérieures aux locataires ne sont pas autorisées dans la propriété.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m17 9 4 6M21 9l-4 6"/></svg></div>
+        <div>
+          <h3>Le calme est de rigueur</h3>
+          <p>D'autres locataires séjournent à côté et nous vivons sur place : merci de préserver la tranquillité de chacun.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h13v4H3zM19 14v4M22 14v4M17 4a3 3 0 0 1 0 6"/><path d="M4 5l16 16"/></svg></div>
+        <div>
+          <h3>Logements non-fumeurs</h3>
+          <p>Merci de ne pas fumer à l'intérieur du logement.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div>
+          <h3>Piscine : 8h – 19h30</h3>
+          <p>La piscine partagée est accessible tous les jours de 8h à 19h30.</p>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></div>
+        <div>
+          <h3>Jacuzzi : pas de bulles après 22h</h3>
+          <p>Le jacuzzi reste à votre disposition en soirée, mais les bulles s'arrêtent à 22h pour le repos de tous.</p>
+        </div>
+      </div>
+
+    </div>
+    <p class="notes-foot reveal">Une question sur l'un de ces points ? <a href="index.html#contact">Écrivez-nous</a>, on vous répond avec plaisir.</p>
+  </div>
+</section>
+
 <section class="gcta">
   <div class="wrap">
     <span class="eyebrow">Disponibilités</span>
@@ -679,7 +769,7 @@
           <img class="mark" src="assets/img/logo-emblem.png" alt="" style="width:44px;height:44px;object-fit:contain">
           <b>Ti Gîtes<span> Nature</span></b>
         </a>
-        <p>Gîtes de charme au cœur de la nature guadeloupéenne. Bien-être, calme et plages à deux pas, à Sainte-Anne.</p>
+        <p>Gîtes de charme au cœur de la nature guadeloupéenne. Bien-être, calme et plages à 15 minutes, à Sainte-Anne.</p>
       </div>
       <div class="foot-col">
         <h4>Nos gîtes</h4>
@@ -687,6 +777,7 @@
         <a href="ti-family.html">Ti Family</a>
         <a href="ti-lodge.html">Ti Lodge</a>
         <a href="index.html#services">Services</a>
+        <a href="index.html#infos">Bon à savoir</a>
         <a href="index.html#avis">Avis</a>
       </div>
       <div class="foot-col">
