@@ -66,23 +66,33 @@ Il affiche les vues et les clics (Booking, WhatsApp, email). Deux sources :
 
 - **local** — `localStorage`, compte ce que fait *cet appareil*. Toujours disponible, y compris
   hors ligne. C'est le repli si GoatCounter ne répond pas.
-- **global** — [GoatCounter](https://www.goatcounter.com), le total de *tous* les visiteurs.
-  Sans cookie ni donnée personnelle : aucun bandeau de consentement n'est nécessaire.
+- **global** — [Umami](https://umami.is), le total de *tous* les visiteurs, avec un vrai tableau
+  de bord (pages vues, provenance, pays, appareils). Sans cookie ni donnée personnelle :
+  aucun bandeau de consentement n'est nécessaire. Offre *Hobby* gratuite : 100 k événements/mois,
+  3 sites, 6 mois d'historique.
 
 À faire une seule fois pour activer le global :
 
-1. Créer un compte gratuit sur [goatcounter.com](https://www.goatcounter.com) — le code choisi
-   donne l'adresse `https://<code>.goatcounter.com`.
-2. Dans *Settings › Site settings*, cocher **« Allow adding visitor counts to your website »**
-   (sinon les totaux ne sont pas lisibles par la page et seul le comptage local s'affiche).
-3. Reporter le code dans la constante `GC_CODE` du `<script>` de `index.html`
-   (valeur actuelle : `tigitesnature`), puis relancer `python build_pages.py`.
+1. Créer un compte sur [cloud.umami.is](https://cloud.umami.is) et y ajouter le site
+   `tigitesnature.fr`.
+2. Copier le **Website ID** (un UUID, dans *Settings › Websites*) dans la constante `UM_ID`
+   du `<script>` de `index.html`. Tant qu'elle est vide, rien n'est envoyé.
+3. Toujours dans *Settings › Websites*, activer le **Share URL** et copier le slug de fin
+   d'adresse dans `UM_SHARE` : il permet d'ouvrir le tableau de bord depuis le panneau admin,
+   sans mot de passe.
+4. Relancer `python build_pages.py`, puis pousser.
 
 Les clics sont envoyés comme événements : `clic-booking`, `clic-whatsapp`, `clic-email`,
 `demande-formulaire`. Le comptage est désactivé automatiquement en local (`file://`, `localhost`).
-GoatCounter met ses totaux en cache jusqu'à 4 h : une visite ne s'affiche donc pas immédiatement
-dans le panneau (le tableau de bord GoatCounter, lui, est à jour).
 Le bouton *Réinitialiser* du panneau ne remet à zéro que les compteurs de l'appareil.
+
+> ⚠️ **Les chiffres globaux dans le panneau restent à confirmer.** Umami ne documente pas la
+> lecture publique d'un partage : le code tente `GET /api/share/<slug>` puis les endpoints
+> `stats`/`metrics` avec le jeton renvoyé. Si ça ne répond pas, le panneau garde les chiffres de
+> l'appareil et renvoie vers le tableau de bord — à vérifier une fois le compte créé.
+> La mesure des visites, elle, ne dépend pas de ce point : elle fonctionne dès que `UM_ID` est rempli.
+
+Aucune clé d'API n'est utilisée : **ce dépôt est public**, une clé y serait lisible par tout le monde.
 
 ## À savoir
 
