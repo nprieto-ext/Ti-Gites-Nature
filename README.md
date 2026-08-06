@@ -82,17 +82,20 @@ Il affiche les vues et les clics (Booking, WhatsApp, email). Deux sources :
    sans mot de passe.
 4. Relancer `python build_pages.py`, puis pousser.
 
+Config en place : site **TiGites**, `UM_ID` = `3f5a8896-…f23001`,
+tableau de bord partagé = <https://cloud.umami.is/share/v9bF7R1ERaE7gImO>.
+
 Les clics sont envoyés comme événements : `clic-booking`, `clic-whatsapp`, `clic-email`,
 `demande-formulaire`. Le comptage est désactivé automatiquement en local (`file://`, `localhost`).
 Le bouton *Réinitialiser* du panneau ne remet à zéro que les compteurs de l'appareil.
 
-> ⚠️ **Les chiffres globaux dans le panneau restent à confirmer.** Umami ne documente pas la
-> lecture publique d'un partage : le code tente `GET /api/share/<slug>` puis les endpoints
-> `stats`/`metrics` avec le jeton renvoyé. Si ça ne répond pas, le panneau garde les chiffres de
-> l'appareil et renvoie vers le tableau de bord — à vérifier une fois le compte créé.
-> La mesure des visites, elle, ne dépend pas de ce point : elle fonctionne dès que `UM_ID` est rempli.
-
-Aucune clé d'API n'est utilisée : **ce dépôt est public**, une clé y serait lisible par tout le monde.
+> **Pourquoi le panneau n'affiche pas le total global.** Umami Cloud n'expose pas de compteur
+> public : testé le 06/08/2026, `cloud.umami.is/api/share/<slug>` répond 404 et
+> `api.umami.is/v1/share/<slug>` répond 400. Les endpoints de statistiques exigent une clé d'API,
+> et **ce dépôt est public** — une clé y serait lisible par tout le monde. Le panneau affiche donc
+> les chiffres de l'appareil et renvoie vers le tableau de bord partagé, qui lui a le vrai total.
+> Pour ramener les chiffres dans le panneau il faudrait un petit relais côté serveur
+> (Cloudflare Worker ou équivalent) qui garde la clé et n'expose que les totaux.
 
 ## À savoir
 

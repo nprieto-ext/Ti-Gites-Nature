@@ -935,7 +935,7 @@
      Aucun cookie, aucune donnée personnelle : pas de bandeau de consentement à afficher. */
   var UM_HOST = "https://cloud.umami.is";
   var UM_ID = "3f5a8896-beec-402c-8bea-3b8f38f23001";
-  var UM_SHARE = "";
+  var UM_SHARE = "v9bF7R1ERaE7gImO";
   var UM_EVENTS = {
     tgn_booking: "clic-booking",
     tgn_wa: "clic-whatsapp",
@@ -965,32 +965,13 @@
     try { window.umami.track(name); } catch (e) {}
   }
 
-  /* Totaux globaux via le lien de partage (pas de clé d'API : le dépôt est public).
-     Renvoie une promesse de { views, events } ou null.
-     ⚠️ La lecture publique du partage n'est pas documentée par Umami : si elle ne
-     répond pas, le panneau garde les chiffres locaux et propose le tableau de bord. */
-  function umStats() {
-    if (!umOn() || !UM_SHARE || !window.fetch || !window.Promise) return null;
-    var end = Date.now(), start = end - 365 * 864e5;   // 12 derniers mois
-    return fetch(UM_HOST + "/api/share/" + encodeURIComponent(UM_SHARE))
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (sh) {
-        if (!sh || !sh.token || !sh.websiteId) return null;
-        var h = { headers: { "x-umami-share-token": sh.token } };
-        var q = "?startAt=" + start + "&endAt=" + end;
-        var api = UM_HOST + "/api/websites/" + sh.websiteId;
-        return Promise.all([
-          fetch(api + "/stats" + q, h).then(function (r) { return r.ok ? r.json() : null; }),
-          fetch(api + "/metrics" + q + "&type=event", h).then(function (r) { return r.ok ? r.json() : null; })
-        ]).then(function (res) {
-          var st = res[0], ev = {};
-          if (!st || !st.pageviews) return null;
-          (res[1] || []).forEach(function (row) { ev[row.x] = row.y; });
-          return { views: st.pageviews.value, events: ev };
-        });
-      })
-      .catch(function () { return null; });
-  }
+  /* Pas de lecture des totaux ici : Umami Cloud n'expose pas de compteur public.
+     Vérifié le 06/08/2026 sur le partage v9bF7R1ERaE7gImO —
+       cloud.umami.is/api/share/<slug>  → 404
+       api.umami.is/v1/share/<slug>     → 400
+     Les endpoints de statistiques demandent une clé d'API, et ce dépôt est PUBLIC :
+     une clé y serait lisible par n'importe qui. Le panneau affiche donc les chiffres
+     de l'appareil, et renvoie vers le tableau de bord partagé pour le total réel. */
 
   function lsGet(k) { try { return parseInt(localStorage.getItem(k) || "0", 10) || 0; } catch (e) { return 0; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1015,7 +996,7 @@
     });
 
     var panel = document.getElementById("adminPanel");
-    function open() { renderAdmin(); umRefresh(); panel.classList.add("open"); }
+    function open() { renderAdmin(); panel.classList.add("open"); }
     function close() { panel.classList.remove("open"); }
     document.getElementById("adminClose").addEventListener("click", close);
     document.getElementById("adminHide").addEventListener("click", close);
@@ -1024,7 +1005,6 @@
       ["tgn_views", "tgn_booking", "tgn_wa", "tgn_mail", "tgn_form"].forEach(function (k) { lsSet(k, 0); });
       try { localStorage.setItem("tgn_since", new Date().toISOString()); } catch (e) {}
       renderAdmin();
-      umRefresh();
     });
 
     // ouverture cachée : #admin dans l'URL, ou taper "admin" au clavier
@@ -1047,8 +1027,9 @@
     var since = null; try { since = localStorage.getItem("tgn_since"); } catch (e) {}
     var d = since ? new Date(since).toLocaleDateString("fr-FR") : "—";
     el("adminNote").textContent = umOn()
-      ? "Comptage de cet appareil depuis le " + d + " — recherche des totaux Umami…"
-      : "Comptage local (cet appareil) depuis le " + d + ". Le total global s'affichera une fois le site en ligne.";
+      ? "Chiffres de cet appareil depuis le " + d
+        + ". Le total de tous les visiteurs est dans le tableau de bord Umami :"
+      : "Comptage local (cet appareil) depuis le " + d + ".";
 
     // lien vers le tableau de bord complet (pages vues, provenance, pays, appareils)
     var link = el("adminDash");
@@ -1059,30 +1040,6 @@
     }
   }
 
-  /* remplace les chiffres locaux par les totaux Umami, si le partage répond */
-  function umRefresh() {
-    var p = umStats();
-    var note = document.getElementById("adminNote");
-    var local = function (msg) {
-      if (note) note.textContent = note.textContent.replace(" — recherche des totaux Umami…", msg);
-    };
-    if (!p) { local(""); return; }
-    var put = function (id, n) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = Number(n).toLocaleString("fr-FR");
-    };
-    p.then(function (s) {
-      if (!s) {   // partage injoignable : on garde les chiffres de l'appareil
-        local(" — totaux globaux indisponibles, voir le tableau de bord.");
-        return;
-      }
-      put("stVisits", s.views);
-      put("stBooking", s.events[UM_EVENTS.tgn_booking] || 0);
-      put("stWa", s.events[UM_EVENTS.tgn_wa] || 0);
-      put("stMail", s.events[UM_EVENTS.tgn_mail] || 0);
-      if (note) note.textContent = "Total global sur 12 mois, tous visiteurs — Umami.";
-    });
-  }
 
   /* ============ GALERIE / LIGHTBOX ============ */
   (function () {
