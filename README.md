@@ -11,8 +11,10 @@ index.html                  l'accueil (HTML + CSS + JS intégrés)
 ti-bambou.html              fiche + galerie photos — GÉNÉRÉE, ne pas éditer à la main
 ti-family.html              idem
 ti-lodge.html               idem
+404.html                    page d'erreur, même habillage que le site — GÉNÉRÉE
 sitemap.xml                 les 4 URL pour Google — GÉNÉRÉ
 robots.txt                  autorise tout + pointe le sitemap — GÉNÉRÉ
+.htaccess                   adresse canonique + anciennes URL WordPress — GÉNÉRÉ
 assets/img/hero.webp        la villa, la piscine et le jacuzzi
 assets/img/ti-*.webp        la photo de couverture de chaque gîte
 assets/img/gites/*.webp     les galeries (grande version + vignette `-t`)
@@ -25,7 +27,7 @@ Pour les régénérer :
 
 ```
 python build_photos.py    # (re)fabrique les images depuis photos-wordpress/
-python build_pages.py     # fabrique les 3 fiches + tigites.html + sitemap.xml/robots.txt
+python build_pages.py     # 3 fiches + tigites.html + 404.html + sitemap/robots/.htaccess
 ```
 
 Le domaine utilisé pour les URL canoniques et le sitemap est la constante `BASE` en haut de
@@ -57,6 +59,33 @@ Une modification du CSS ou de la nav dans `index.html` se propage aux fiches au 
 
 Pour remplacer une photo d'accueil, écraser le fichier correspondant dans `assets/img/` en gardant
 le même nom. Format WebP recommandé — 2000 px de large pour le hero, 900 px pour les cartes.
+
+## Référencement Google
+
+Le site remplace une installation WordPress dont Google garde les anciennes adresses en mémoire.
+Le `.htaccess` s'en occupe, et il est **généré** par `build_pages.py` (liste `OLD_URLS`) :
+
+| ancienne adresse         | redirection 301 vers |
+| ------------------------ | -------------------- |
+| `/tifamily/`             | `/ti-family.html`    |
+| `/tilodge/`              | `/ti-lodge.html`     |
+| `/logementtibambou/`     | `/ti-bambou.html`    |
+| `/rooms/`                | `/#gites`            |
+| `/ti-gites-natures/`     | `/`                  |
+| `/wp-sitemap.xml`        | `/sitemap.xml`       |
+
+Il force aussi **une seule adresse canonique** — `https://tigitesnature.fr`, sans `www` — et renvoie
+`/index.html` sur `/`. C'est ce qui fait disparaître le motif *« Autre page avec balise canonique
+correcte »* de la Search Console : ce n'est pas une erreur (le `<link rel="canonical">` faisait déjà
+son travail), mais avec les 301 Google n'a plus de doublon à signaler.
+
+Le reste des vieilles adresses WordPress (`/wp-content/…`, `/feed/`, `/wp-login.php`…) **doit rester
+en 404** : c'est le signal correct pour que Google les retire de son index. Les rediriger vers
+l'accueil serait un « soft 404 », que Google pénalise. Elles arrivent donc sur `404.html`.
+
+Après un déploiement, dans la [Search Console](https://search.google.com/search-console) :
+*Indexation › Pages* → cliquer chaque motif → **Valider la correction**. Le contrôle prend
+quelques jours à deux semaines.
 
 ## Statistiques de visite
 

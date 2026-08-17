@@ -1,0 +1,29 @@
+# Ti Gîtes Nature — GÉNÉRÉ par build_pages.py, ne pas éditer à la main
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. une seule adresse : https, sans « www »
+#    (la 2e condition évite une boucle si le TLS est terminé par un proxy)
+RewriteCond %{HTTPS} !^on$
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$
+RewriteRule ^ https://tigitesnature.fr%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.tigitesnature\.fr$ [NC]
+RewriteRule ^ https://tigitesnature.fr%{REQUEST_URI} [R=301,L]
+
+# 2. /index.html → / (on passe par THE_REQUEST : le DirectoryIndex ne boucle pas)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# 3. anciennes adresses WordPress
+RewriteRule ^tifamily/?$ /ti-family.html [R=301,L,NC]
+RewriteRule ^tilodge/?$ /ti-lodge.html [R=301,L,NC]
+RewriteRule ^logementtibambou/?$ /ti-bambou.html [R=301,L,NC]
+RewriteRule ^rooms/?$ /#gites [R=301,NE,L,NC]
+RewriteRule ^ti-gites-natures/?$ / [R=301,L,NC]
+RewriteRule ^(?:wp-sitemap|sitemap_index)\.xml$ /sitemap.xml [R=301,L,NC]
+</IfModule>
