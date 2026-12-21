@@ -307,6 +307,19 @@
   .amen h3 { font-size: var(--step-1); color: var(--text-on-deep); margin-bottom: .35rem; }
   .amen p { font-size: .9rem; color: var(--text-on-deep-soft); }
 
+  /* Services sur demande (location de voiture…) */
+  .extra { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap;
+    background: rgba(200,151,75,.10); border: 1px solid rgba(200,151,75,.35); border-radius: var(--radius-sm);
+    padding: 1.4rem 1.5rem; }
+  .extra .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
+    background: rgba(200,151,75,.18); color: var(--accent); }
+  .extra .ic svg { width: 28px; height: 28px; }
+  .extra-txt { flex: 1 1 320px; }
+  .extra-txt .eyebrow { color: var(--accent); }
+  .extra h3 { font-size: var(--step-1); color: var(--text-on-deep); margin: .25rem 0 .3rem; }
+  .extra p { font-size: .92rem; color: var(--text-on-deep-soft); max-width: 62ch; }
+  .extra .btn { flex: none; }
+
   /* ============ BON À SAVOIR ============ */
   #infos { background: var(--bg-elevated); border-block: 1px solid var(--border); }
   .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -543,7 +556,7 @@
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 personnes · 1 chambre</div>
           <p class="desc">Un nid douillet pour deux, idéal en amoureux. Terrasse privée face à la végétation.</p>
           <ul class="feats"><li>Jacuzzi/SPA privé</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Kitchenette</li></ul>
-          <a class="more-link" href="ti-bambou.html">Voir les 11 photos du gîte
+          <a class="more-link" href="ti-bambou.html">Voir les 17 photos du gîte
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
           </a>
           <div class="foot">
@@ -562,7 +575,7 @@
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 à 4 personnes · 1 chambre</div>
           <p class="desc">L'espace en plus pour les familles et les amis. Convivial, pratique et ouvert sur le jardin.</p>
           <ul class="feats"><li>Jacuzzi/SPA privé</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Coin repas</li></ul>
-          <a class="more-link" href="ti-family.html">Voir les 7 photos du gîte
+          <a class="more-link" href="ti-family.html">Voir les 17 photos du gîte
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
           </a>
           <div class="foot">
@@ -581,7 +594,7 @@
           <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 7a3 3 0 0 1 0 6M22 21v-1a5 5 0 0 0-4-4.9"/></svg> 2 à 4 personnes · 2 chambres</div>
           <p class="desc">Notre plus grand gîte, avec deux chambres séparées pour profiter à plusieurs en toute intimité.</p>
           <ul class="feats"><li>2 chambres</li><li>Wi-Fi</li><li>Piscine partagée</li><li>Cuisine aménagée</li></ul>
-          <a class="more-link" href="ti-lodge.html">Voir les 8 photos du gîte
+          <a class="more-link" href="ti-lodge.html">Voir les 13 photos du gîte
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
           </a>
           <div class="foot">
@@ -626,6 +639,15 @@
         <h3>Petit-déjeuner offert</h3>
         <p>Le premier petit-déjeuner est offert, pour démarrer les vacances tranquillement.</p>
       </div>
+    </div>
+    <div class="extra reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M5 12h14M9 7v5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></div>
+      <div class="extra-txt">
+        <span class="eyebrow">Sur demande</span>
+        <h3>Location de voiture</h3>
+        <p>Pour découvrir l'île en toute liberté, nous travaillons avec une agence de location partenaire qui propose un tarif avantageux à nos hôtes. Écrivez-nous, on s'occupe de vous obtenir un devis.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/33689492905?text=Bonjour%2C%20je%20souhaiterais%20un%20devis%20pour%20une%20location%20de%20voiture%20pendant%20mon%20s%C3%A9jour" target="_blank" rel="noopener">Demander un devis</a>
     </div>
   </div>
 </section>
