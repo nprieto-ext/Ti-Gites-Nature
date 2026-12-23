@@ -167,7 +167,9 @@
   .brand b { font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: .01em; white-space: nowrap; }
   .brand b span { color: var(--accent); }
   .nav-links { display: flex; align-items: center; gap: 1.9rem; }
-  .nav-links a { text-decoration: none; font-size: .96rem; color: var(--text-soft); font-weight: 500; transition: color .2s; }
+  .nav-links a { text-decoration: none; font-size: .96rem; color: var(--text-soft); font-weight: 500; transition: color .2s; white-space: nowrap; }
+  @media (max-width: 1180px) { .nav-links { gap: 1.1rem; } .nav-links a { font-size: .9rem; } }
+  @media (max-width: 1020px) { .nav-links { gap: .8rem; } .nav-links a { font-size: .86rem; } }
   .nav-links a:hover { color: var(--text); }
   .nav-cta { display: inline-flex; align-items: center; gap: .8rem; }
   .theme-toggle {
@@ -581,6 +583,7 @@
       <a href="index.html#esprit">L'esprit</a>
       <a href="index.html#gites">Les gîtes</a>
       <a href="index.html#services">Services</a>
+      <a href="index.html#voiture">Location voiture</a>
       <a href="index.html#infos">Bon à savoir</a>
       <a href="index.html#avis">Avis</a>
       <a href="index.html#contact">Contact</a>
@@ -787,6 +790,7 @@
         <a href="ti-family.html">Ti Family</a>
         <a href="ti-lodge.html">Ti Lodge</a>
         <a href="index.html#services">Services</a>
+        <a href="index.html#voiture">Location voiture</a>
         <a href="index.html#infos">Bon à savoir</a>
         <a href="index.html#avis">Avis</a>
       </div>

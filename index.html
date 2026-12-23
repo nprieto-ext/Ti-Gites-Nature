@@ -167,7 +167,9 @@
   .brand b { font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: .01em; white-space: nowrap; }
   .brand b span { color: var(--accent); }
   .nav-links { display: flex; align-items: center; gap: 1.9rem; }
-  .nav-links a { text-decoration: none; font-size: .96rem; color: var(--text-soft); font-weight: 500; transition: color .2s; }
+  .nav-links a { text-decoration: none; font-size: .96rem; color: var(--text-soft); font-weight: 500; transition: color .2s; white-space: nowrap; }
+  @media (max-width: 1180px) { .nav-links { gap: 1.1rem; } .nav-links a { font-size: .9rem; } }
+  @media (max-width: 1020px) { .nav-links { gap: .8rem; } .nav-links a { font-size: .86rem; } }
   .nav-links a:hover { color: var(--text); }
   .nav-cta { display: inline-flex; align-items: center; gap: .8rem; }
   .theme-toggle {
@@ -307,18 +309,31 @@
   .amen h3 { font-size: var(--step-1); color: var(--text-on-deep); margin-bottom: .35rem; }
   .amen p { font-size: .9rem; color: var(--text-on-deep-soft); }
 
-  /* Services sur demande (location de voiture…) */
-  .extra { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap;
-    background: rgba(200,151,75,.10); border: 1px solid rgba(200,151,75,.35); border-radius: var(--radius-sm);
-    padding: 1.4rem 1.5rem; }
-  .extra .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
-    background: rgba(200,151,75,.18); color: var(--accent); }
-  .extra .ic svg { width: 28px; height: 28px; }
-  .extra-txt { flex: 1 1 320px; }
-  .extra-txt .eyebrow { color: var(--accent); }
-  .extra h3 { font-size: var(--step-1); color: var(--text-on-deep); margin: .25rem 0 .3rem; }
-  .extra p { font-size: .92rem; color: var(--text-on-deep-soft); max-width: 62ch; }
-  .extra .btn { flex: none; }
+  /* ============ LOCATION DE VOITURE ============ */
+  #voiture { background: var(--bg-page); }
+  .car { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .car .sec-head { margin-bottom: 1.6rem; }
+  .car-perks { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .9rem; }
+  .car-perks li { display: flex; gap: .8rem; align-items: flex-start; color: var(--text-soft); }
+  .car-perks svg { width: 22px; height: 22px; flex: none; color: var(--accent); margin-top: .1rem; }
+  .car-perks b { color: var(--text); font-weight: 600; }
+  .car-card { position: relative; background: var(--bg-deep); color: var(--text-on-deep); border-radius: var(--radius);
+    padding: clamp(1.8rem, 4vw, 2.6rem); box-shadow: var(--shadow-lift); overflow: hidden; isolation: isolate; }
+  .car-card::before { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -90px; z-index: -1;
+    border-radius: 50%; background: radial-gradient(circle, rgba(200,151,75,.35), transparent 70%); }
+  .car-badge { display: inline-flex; align-items: center; gap: .55rem; font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); border: 1px solid rgba(200,151,75,.45); border-radius: 999px; padding: .4rem .85rem; }
+  .car-ic { width: 74px; height: 74px; border-radius: 20px; display: grid; place-items: center; margin: 1.4rem 0 1.2rem;
+    background: rgba(200,151,75,.16); color: var(--accent); }
+  .car-ic svg { width: 40px; height: 40px; }
+  .car-card h3 { font-size: var(--step-2); color: var(--text-on-deep); margin-bottom: 1.2rem; }
+  .car-steps { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 1rem; counter-reset: st; }
+  .car-steps li { counter-increment: st; display: flex; gap: .9rem; align-items: baseline; color: var(--text-on-deep-soft); }
+  .car-steps li::before { content: counter(st); flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid;
+    place-items: center; font-size: .85rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); }
+  .car-card .btn { width: 100%; justify-content: center; }
+  @media (max-width: 860px) { .car { grid-template-columns: 1fr; } }
+
 
   /* ============ BON À SAVOIR ============ */
   #infos { background: var(--bg-elevated); border-block: 1px solid var(--border); }
@@ -480,6 +495,7 @@
       <a href="#esprit">L'esprit</a>
       <a href="#gites">Les gîtes</a>
       <a href="#services">Services</a>
+      <a href="#voiture">Location voiture</a>
       <a href="#infos">Bon à savoir</a>
       <a href="#avis">Avis</a>
       <a href="#contact">Contact</a>
@@ -640,14 +656,34 @@
         <p>Le premier petit-déjeuner est offert, pour démarrer les vacances tranquillement.</p>
       </div>
     </div>
-    <div class="extra reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M5 12h14M9 7v5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></div>
-      <div class="extra-txt">
+  </div>
+</section>
+
+<!-- ============ LOCATION DE VOITURE ============ -->
+<section id="voiture">
+  <div class="wrap car">
+    <div class="reveal">
+      <div class="sec-head">
         <span class="eyebrow">Sur demande</span>
-        <h3>Location de voiture</h3>
-        <p>Pour découvrir l'île en toute liberté, nous travaillons avec une agence de location partenaire qui propose un tarif préférentiel à nos hôtes. Écrivez-nous, on s'occupe de vous obtenir un devis.</p>
+        <h2>Location de voiture.</h2>
+        <p>Pour découvrir l'île en toute liberté — plages, cascades, marchés — on vous aide à trouver votre voiture.</p>
       </div>
-      <a class="btn btn-wa" href="https://wa.me/33689492905?text=Bonjour%2C%20je%20souhaiterais%20un%20devis%20pour%20une%20location%20de%20voiture%20pendant%20mon%20s%C3%A9jour" target="_blank" rel="noopener">Demander un devis</a>
+      <ul class="car-perks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tarif préférentiel</b> négocié avec notre agence de location partenaire, réservé à nos hôtes.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zéro démarche</b> : dites-nous vos dates, on s'occupe d'obtenir votre devis.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Liberté totale</b> pour explorer la Guadeloupe à votre rythme pendant votre séjour.</span></li>
+      </ul>
+    </div>
+    <div class="car-card reveal">
+      <span class="car-badge">Tarif préférentiel</span>
+      <div class="car-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M5 12h14M9 7v5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></div>
+      <h3>Comment ça marche ?</h3>
+      <ol class="car-steps">
+        <li>Vous nous écrivez avec vos dates de séjour.</li>
+        <li>On transmet votre demande à notre agence partenaire.</li>
+        <li>Vous recevez votre devis au tarif préférentiel.</li>
+      </ol>
+      <a class="btn btn-wa" href="https://wa.me/33689492905?text=Bonjour%2C%20je%20souhaiterais%20un%20devis%20pour%20une%20location%20de%20voiture%20pendant%20mon%20s%C3%A9jour" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>
     </div>
   </div>
 </section>
@@ -826,6 +862,7 @@
         <a href="ti-family.html">Ti Family</a>
         <a href="ti-lodge.html">Ti Lodge</a>
         <a href="#services">Services</a>
+        <a href="#voiture">Location voiture</a>
         <a href="#infos">Bon à savoir</a>
         <a href="#avis">Avis</a>
       </div>
