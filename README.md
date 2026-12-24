@@ -15,7 +15,8 @@ ti-lodge.html               idem
 sitemap.xml                 les 4 URL pour Google — GÉNÉRÉ
 robots.txt                  autorise tout + pointe le sitemap — GÉNÉRÉ
 .htaccess                   adresse canonique + anciennes URL WordPress — GÉNÉRÉ
-assets/img/hero.webp        la villa, la piscine et le jacuzzi
+assets/img/villa.webp       la grande photo de l'accueil (allée et villa)
+assets/img/partage.jpg      l'aperçu des liens partagés (1200×630)
 assets/img/ti-*.webp        la photo de couverture de chaque gîte
 assets/img/gites/*.webp     les galeries (grande version + vignette `-t`)
 assets/img/logo-*.png       emblème et favicon

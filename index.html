@@ -15,7 +15,7 @@
 <meta property="og:title" content="Ti Gîtes Nature — Gîtes de charme à Sainte-Anne, Guadeloupe">
 <meta property="og:description" content="Ti Gîtes Nature : trois gîtes bien-être nichés dans la végétation tropicale à Sainte-Anne, Guadeloupe. Piscine partagée, jacuzzi/SPA privé selon le logement, premier petit-déjeuner offert.">
 <meta property="og:url" content="https://tigitesnature.fr/">
-<meta property="og:image" content="https://tigitesnature.fr/assets/img/hero.webp">
+<meta property="og:image" content="https://tigitesnature.fr/assets/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -53,7 +53,7 @@
     --step-3: clamp(2rem, 1.6rem + 1.8vw, 3rem);
     --step-4: clamp(2.7rem, 2rem + 3.4vw, 4.7rem);
 
-    --img-hero: url("assets/img/hero.webp");
+    --img-hero: url("assets/img/villa.webp");
     --img-bambou: url("assets/img/ti-bambou.webp");
     --img-family: url("assets/img/ti-family.webp");
     --img-lodge: url("assets/img/ti-lodge.webp");
@@ -179,7 +179,8 @@
   }
   .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
   .theme-toggle svg { width: 18px; height: 18px; }
-  @media (max-width: 900px) { .nav-links, .nav-cta .btn { display: none; } }
+  @media (max-width: 980px) { .nav-links { display: none; } }
+  @media (max-width: 480px) { .nav-cta .btn { display: none; } }
 
   /* ============ HERO ============ */
   .hero {
@@ -219,6 +220,23 @@
     display: flex; flex-direction: column; min-width: 118px; }
   .hero-stats b { font-family: var(--serif); font-size: 1.5rem; color: var(--accent); line-height: 1.15; }
   .hero-stats span { font-size: .8rem; color: #d3ddd3; }
+
+  /* la villa est à gauche de la photo : texte à droite sur grand écran, villa dégagée en haut sur mobile */
+  @media (min-width: 981px) {
+    .hero-media { background-position: 0 30%; }
+    .hero-media::after { background:
+      linear-gradient(270deg, rgba(8,24,18,.93) 0%, rgba(8,24,18,.8) 36%, rgba(8,24,18,.12) 62%, rgba(8,24,18,0) 100%),
+      linear-gradient(0deg, rgba(8,24,18,.8) 0%, rgba(8,24,18,0) 32%); }
+    .hero-copy { margin-left: auto; width: 46%; }
+    .hero h1 { font-size: clamp(2.7rem, 4.3vw, 3.9rem); }
+  }
+  @media (max-width: 980px) {
+    .hero { padding-top: 15rem; }
+    .hero-media { background-position: 14% 0; }
+    .hero-media::after { background: linear-gradient(0deg, rgba(8,24,18,.95) 0%, rgba(8,24,18,.84) 62%, rgba(8,24,18,.1) 84%, rgba(8,24,18,0) 100%); }
+    .hero .leaf.l1 { display: none; }
+    .hero .eyebrow { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  }
 
   /* ============ SECTIONS ============ */
   section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
@@ -334,6 +352,43 @@
   .car-card .btn { width: 100%; justify-content: center; }
   @media (max-width: 860px) { .car { grid-template-columns: 1fr; } }
 
+
+  /* ============ VOTRE SÉJOUR (dates + offre directe) ============ */
+  #sejour { background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding-block: clamp(2.6rem, 6vw, 4.5rem); scroll-margin-top: 68px; }
+  #sejour .sec-head { margin-bottom: 1.8rem; max-width: 46rem; }
+  #sejour .sec-head b { color: var(--accent-ink); }
+  .stay { display: grid; grid-template-columns: 1fr 1fr .8fr auto; gap: 1rem; align-items: end;
+    background: var(--bg-page); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); }
+  .stay .field { min-width: 0; }
+  .stay .field input, .stay .field select { background: var(--bg-elevated); min-height: 48px; }
+  .stay .btn { min-height: 48px; justify-content: center; }
+  @media (max-width: 860px) { .stay { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .stay { grid-template-columns: 1fr; } }
+  .stay-msg { margin-top: 1.2rem; font-weight: 600; }
+  .stay-msg:empty { display: none; }
+  .stay-msg.err { color: #c0492f; }
+  .stay-res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+  .stay-res[hidden] { display: none; }
+  @media (max-width: 860px) { .stay-res { grid-template-columns: 1fr; } }
+  .sr { display: flex; flex-direction: column; gap: .5rem; background: var(--bg-page); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1.3rem; }
+  .sr h3 { font-size: var(--step-2); }
+  .sr p { font-size: .9rem; color: var(--text-soft); }
+  .sr .sr-price { font-family: var(--serif); font-size: 1.7rem; color: var(--text); line-height: 1.2; }
+  .sr .sr-price small { font-family: var(--sans); font-size: .8rem; color: var(--text-soft); }
+  .sr-acts { margin-top: auto; padding-top: .7rem; display: grid; gap: .6rem; }
+  .sr-acts .btn { justify-content: center; font-size: .92rem; }
+  .sr.off { opacity: .65; }
+  .sr.off .sr-acts { display: none; }
+  .sr .more-link { font-size: .88rem; font-weight: 600; color: var(--lagoon); }
+  .stay-note { margin-top: 1rem; font-size: .85rem; color: var(--text-soft); }
+
+  /* ============ REPAS ============ */
+  #repas { background: var(--bg-elevated); border-block: 1px solid var(--border); }
+  .soc { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .soc a { font-size: .9rem; font-weight: 600; color: inherit; text-decoration: none; padding: .6em 1.1em;
+    border: 1px solid var(--border-strong); border-radius: 999px; transition: border-color .2s, color .2s; }
+  .soc a:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ============ BON À SAVOIR ============ */
   #infos { background: var(--bg-elevated); border-block: 1px solid var(--border); }
@@ -495,6 +550,7 @@
       <a href="#esprit">L'esprit</a>
       <a href="#gites">Les gîtes</a>
       <a href="#services">Services</a>
+      <a href="#repas">Repas</a>
       <a href="#voiture">Location voiture</a>
       <a href="#infos">Bon à savoir</a>
       <a href="#avis">Avis</a>
@@ -504,7 +560,7 @@
       <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème" title="Changer de thème">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn btn-primary" href="#contact">Réserver</a>
+      <a class="btn btn-primary" href="#sejour">Réserver</a>
     </div>
   </div>
 </header>
@@ -532,7 +588,59 @@
       <div><b>3</b><span>gîtes en bas de villa</span></div>
       <div><b>Spa</b><span>jacuzzi privé</span></div>
       <div><b>Offert</b><span>1ᵉʳ petit-déjeuner</span></div>
+      <div><b>−10&nbsp;%</b><span>en direct, dès 2 nuits</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ VOTRE SÉJOUR ============ -->
+<section id="sejour">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Votre séjour</span>
+      <h2>Quand venez-vous&nbsp;?</h2>
+      <p><b>−10&nbsp;% en réservant en direct</b>, toute l'année, à partir de 2 nuits. Indiquez vos dates pour voir une estimation.</p>
+    </div>
+    <form class="stay" id="stayForm" novalidate>
+      <div class="field"><label for="sArr">Arrivée</label><input id="sArr" type="date" required></div>
+      <div class="field"><label for="sDep">Départ</label><input id="sDep" type="date" required></div>
+      <div class="field"><label for="sPers">Voyageurs</label><select id="sPers"><option value="1">1 voyageur</option><option value="2" selected>2 voyageurs</option><option value="3">3 voyageurs</option><option value="4">4 voyageurs</option></select></div>
+      <button class="btn btn-primary" type="submit">Voir les tarifs</button>
+    </form>
+    <p class="stay-msg" id="stayMsg" role="status" aria-live="polite"></p>
+    <div class="stay-res" id="stayRes" hidden>
+      <article class="sr" data-gite="Ti Bambou" data-prix="63" data-max="2" data-min="2">
+        <h3>Ti Bambou</h3>
+        <div class="sr-price"></div>
+        <p class="sr-info"></p>
+        <div class="sr-acts">
+          <a class="btn btn-primary sr-form" href="#contact">Demander ce séjour</a>
+          <a class="btn btn-wa sr-wa" href="https://wa.me/33689492905" target="_blank" rel="noopener">Demander sur WhatsApp</a>
+        </div>
+        <a class="more-link" href="ti-bambou.html">Voir le gîte</a>
+      </article>
+      <article class="sr" data-gite="Ti Family" data-prix="63" data-max="4" data-min="2">
+        <h3>Ti Family</h3>
+        <div class="sr-price"></div>
+        <p class="sr-info"></p>
+        <div class="sr-acts">
+          <a class="btn btn-primary sr-form" href="#contact">Demander ce séjour</a>
+          <a class="btn btn-wa sr-wa" href="https://wa.me/33689492905" target="_blank" rel="noopener">Demander sur WhatsApp</a>
+        </div>
+        <a class="more-link" href="ti-family.html">Voir le gîte</a>
+      </article>
+      <article class="sr" data-gite="Ti Lodge" data-prix="75" data-max="4" data-min="3">
+        <h3>Ti Lodge</h3>
+        <div class="sr-price"></div>
+        <p class="sr-info"></p>
+        <div class="sr-acts">
+          <a class="btn btn-primary sr-form" href="#contact">Demander ce séjour</a>
+          <a class="btn btn-wa sr-wa" href="https://wa.me/33689492905" target="_blank" rel="noopener">Demander sur WhatsApp</a>
+        </div>
+        <a class="more-link" href="ti-lodge.html">Voir le gîte</a>
+      </article>
+    </div>
+    <p class="stay-note">Estimation calculée sur nos tarifs «&nbsp;à partir de&nbsp;». Sophie vous confirme la disponibilité et le prix exact. L'offre ne s'applique pas aux réservations passées sur Booking.</p>
   </div>
 </section>
 
@@ -546,9 +654,9 @@
       <p>Idéalement situés à Sainte-Anne, nos gîtes vous laissent à 15 minutes en voiture des plus belles plages de sable blanc, des marchés colorés et des sentiers de l'île — tout en gardant, au retour, votre havre de paix bien à vous.</p>
     </div>
     <figure class="intro-scene reveal">
-      <img src="assets/img/esprit.webp" width="962" height="1203" loading="lazy" decoding="async"
-           alt="L'allée de bois du domaine, bordée de balisiers rouges et de palmiers, menant à la villa et à la piscine">
-      <figcaption>L'allée de bois qui mène aux gîtes, entre balisiers et palmiers.</figcaption>
+      <img src="assets/img/gites/commun-villa.webp" width="1086" height="1448" loading="lazy" decoding="async"
+           alt="L'allée de bois du domaine éclairée à la nuit tombée, menant à la villa et à la piscine">
+      <figcaption>L'allée de bois qui mène aux gîtes, à la nuit tombée.</figcaption>
     </figure>
   </div>
 </section>
@@ -655,6 +763,38 @@
         <h3>Petit-déjeuner offert</h3>
         <p>Le premier petit-déjeuner est offert, pour démarrer les vacances tranquillement.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPAS ============ -->
+<section id="repas">
+  <div class="wrap car">
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="eyebrow">Livrés à votre gîte</span>
+        <h2>Vos repas avec La Kaz'aline.</h2>
+        <p>Envie de ne pas cuisiner&nbsp;? Faites-vous livrer du petit-déjeuner au dîner.</p>
+      </div>
+      <ul class="car-perks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Petit-déjeuner, plat ou dîner</b>, selon vos envies.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Livraison gratuite</b> à votre gîte.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Commande 48&nbsp;h à l'avance</b>, par WhatsApp.</span></li>
+      </ul>
+      <div class="soc">
+        <a href="https://www.instagram.com/lakazaline" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/share/1FHsTtvTNP/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="car-card reveal">
+      <span class="car-badge">Livraison gratuite</span>
+      <h3 style="margin-top:1.4rem">Comment commander&nbsp;?</h3>
+      <ol class="car-steps">
+        <li>Écrivez-nous sur WhatsApp au moins 48&nbsp;h à l'avance.</li>
+        <li>Précisez le jour, le repas et le nombre de personnes.</li>
+        <li>Votre repas est livré à votre gîte.</li>
+      </ol>
+      <a class="btn btn-wa" href="https://wa.me/33689492905?text=Bonjour%2C%20je%20souhaite%20commander%20un%20repas%20pendant%20mon%20s%C3%A9jour.%20Pouvez-vous%20m%27envoyer%20la%20carte%20%3F" target="_blank" rel="noopener">Commander sur WhatsApp</a>
     </div>
   </div>
 </section>
@@ -862,6 +1002,7 @@
         <a href="ti-family.html">Ti Family</a>
         <a href="ti-lodge.html">Ti Lodge</a>
         <a href="#services">Services</a>
+        <a href="#repas">Repas</a>
         <a href="#voiture">Location voiture</a>
         <a href="#infos">Bon à savoir</a>
         <a href="#avis">Avis</a>
@@ -870,7 +1011,7 @@
         <h4>Contact</h4>
         <a href="mailto:tigitesnature@icloud.com">tigitesnature@icloud.com</a>
         <a href="https://wa.me/33689492905?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20votre%20h%C3%A9bergement" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#contact">Réserver un séjour</a>
+        <a href="#sejour">Réserver un séjour</a>
         <a href="#top">Sainte-Anne, Guadeloupe</a>
       </div>
     </div>
@@ -979,6 +1120,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!g("name") || !g("email")) { setStatus("Merci d'indiquer au moins votre nom et votre email.", false); return; }
+      if (g("arr") && g("dep") && g("dep") <= g("arr")) { setStatus("Le départ doit être après l'arrivée.", false); return; }
       var endpoint = (f.getAttribute("data-endpoint") || "").trim();
       var endpointValid = endpoint && endpoint.indexOf("VOTRE_ID") === -1;
       if (!endpointValid) { sendMailto(); return; }
@@ -1002,6 +1144,68 @@
         } else { setStatus("", false); sendMailto(); }
       }).catch(function () { setStatus("", false); sendMailto(); })
         .then(function () { if (btn) btn.disabled = false; });
+    });
+  })();
+
+  // dates de séjour -> estimation par gîte (−10 % en direct dès 2 nuits)
+  (function () {
+    var REMISE = .10, NUITS_REMISE = 2;
+    function $(id) { return document.getElementById(id); }
+    var f = $("stayForm"), msg = $("stayMsg"), res = $("stayRes"), auto = "";
+    function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function plus(s, n) { var p = s.split("-"); return iso(new Date(+p[0], p[1] - 1, +p[2] + n)); }
+    function fr(s) { return s.split("-").reverse().join("/"); }
+    function euro(n) { return n.toLocaleString("fr-FR", { maximumFractionDigits: 0 }) + " €"; }
+    var today = iso(new Date());
+
+    // le départ suit toujours l'arrivée, dans les deux formulaires
+    function link(a, d) {
+      a.min = today; d.min = plus(today, 1);
+      a.addEventListener("change", function () {
+        d.min = plus(a.value && a.value >= today ? a.value : today, 1);
+        if (d.value && d.value < d.min) d.value = "";
+      });
+    }
+    link($("sArr"), $("sDep"));
+    link($("arr"), $("dep"));
+
+    function say(t, err) { msg.textContent = t; msg.className = "stay-msg" + (err ? " err" : ""); }
+    function hide() { res.hidden = true; say(""); }
+    ["sArr", "sDep", "sPers"].forEach(function (id) { $(id).addEventListener("change", hide); });
+
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var a = $("sArr").value, d = $("sDep").value, p = +$("sPers").value;
+      res.hidden = true;
+      if (!a || !d) { say("Indiquez vos dates d'arrivée et de départ.", true); return; }
+      if (a < today) { say("La date d'arrivée est déjà passée.", true); return; }
+      if (d <= a) { say("Le départ doit être après l'arrivée.", true); return; }
+      var n = Math.round((Date.parse(d) - Date.parse(a)) / 864e5);
+      say("Du " + fr(a) + " au " + fr(d) + " : " + n + " nuit" + (n > 1 ? "s" : "") + ", " + p + " voyageur" + (p > 1 ? "s" : ""));
+
+      res.querySelectorAll(".sr").forEach(function (c) {
+        var nom = c.dataset.gite, max = +c.dataset.max, min = +c.dataset.min;
+        var plein = c.dataset.prix * n, prix = n >= NUITS_REMISE ? plein * (1 - REMISE) : plein;
+        var prixEl = c.querySelector(".sr-price"), info = c.querySelector(".sr-info");
+        var non = p > max ? "Jusqu'à " + max + " personnes." : n < min ? min + " nuits minimum." : "";
+        c.classList.toggle("off", !!non);
+        prixEl.innerHTML = non ? "" : "<small>À partir de</small> " + euro(prix);
+        info.textContent = non || "Pour " + n + " nuits, remise de 10 % déduite (" + euro(plein) + " sans remise).";
+        if (non) return;
+        c.querySelector(".sr-wa").href = "https://wa.me/33689492905?text=" + encodeURIComponent(
+          "Bonjour, je souhaite réserver " + nom + " en direct du " + fr(a) + " au " + fr(d) + " (" + n + " nuits, " + p +
+          " voyageur" + (p > 1 ? "s" : "") + "). Estimation du site : à partir de " + euro(prix) + ", remise de 10 % déduite. Est-ce disponible ?");
+        c.querySelector(".sr-form").onclick = function () {
+          $("gite").value = nom; $("pers").value = p;
+          $("arr").value = a; $("dep").min = plus(a, 1); $("dep").value = d;
+          if (!$("msg").value || $("msg").value === auto) {
+            auto = "Réservation en direct, " + n + " nuits. Estimation du site : à partir de " + euro(prix) + ", remise de 10 % déduite.";
+            $("msg").value = auto;
+          }
+        };
+      });
+      res.hidden = false;
+      umEvent("recherche-dates");
     });
   })();
 
